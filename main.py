@@ -24,6 +24,8 @@ def verify(text: str) -> None:
     """Guard: the entry must satisfy the gate before and after writing."""
     if not text or not text.strip():
         raise ValueError("entry is empty or only whitespace")
+    if text.strip() != text:
+        raise ValueError("entry must not start or end with whitespace")
     if len(text) > MAX_CHARS:
         raise ValueError(f"entry is {len(text)} chars, over the {MAX_CHARS} cap")
     if "\n" in text or "\r" in text:
